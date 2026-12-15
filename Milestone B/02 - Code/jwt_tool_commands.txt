@@ -1,0 +1,11 @@
+JWT Tool commands used for TC02 (JWT Validation Weakness)
+-----------------------------------------------------------
+
+# Read original token
+$token = (Get-Content .\token.txt -Raw).Trim()
+
+# Inspect JWT (header, payload, signature structure)
+py .\jwt_tool.py $token
+
+# Test candidate secrets against the token's signature using a wordlist
+py .\jwt_tool.py $token -C -d .\jwt-common.txt
